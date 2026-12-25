@@ -28,9 +28,9 @@ export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const selectedCategory = searchParams.get('category') || 'Все'
   const sortBy = searchParams.get('sort') || 'default'
-  const currentPage = Number(searchParams.get('page')) || 1
-
-  const [searchInput, setSearchInput] = useState(searchParams.get('q') || '')
+  const requestedPage = Number(searchParams.get('page'))
+  const currentPage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1
+  const searchInput = searchParams.get('q') || ''
   const debouncedSearch = useDebounce(searchInput, 500)
   const [toastMessage, setToastMessage] = useState('')
 
@@ -46,17 +46,16 @@ export default function CatalogPage() {
     })
   }
 
-  useEffect(() => {
-    const trimmed = debouncedSearch.trim()
+  const handleSearch = (event) => {
+    const value = event.target.value
     setSearchParams((prev) => {
-      if ((prev.get('q') || '') === trimmed) return prev
       const next = new URLSearchParams(prev)
-      if (trimmed) next.set('q', trimmed)
+      if (value) next.set('q', value)
       else next.delete('q')
       next.delete('page')
       return next
     }, { replace: true })
-  }, [debouncedSearch, setSearchParams])
+  }
 
   usePageTitle(selectedCategory === 'Все' ? 'Каталог' : `Каталог: ${selectedCategory}`)
 
@@ -91,7 +90,7 @@ export default function CatalogPage() {
   const handleCategory = (category) => updateParams({ category, page: 1 })
   const handleSort = (event) => updateParams({ sort: event.target.value, page: 1 })
   const handlePage = (page) => updateParams({ page })
-  const handleReset = () => { setSearchInput(''); setSearchParams({}) }
+  const handleReset = () => setSearchParams({})
 
 
   const handleAddToCart = useCallback((product, quantity = 1, size) => {
@@ -130,7 +129,7 @@ export default function CatalogPage() {
           className="input"
           placeholder="Поиск по названию"
           value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
+          onChange={handleSearch}
           aria-label="Поиск по названию"
         />
         <div className="catalog-sort"><Icon name="sort" size={19} /><select className="input" value={sortBy} onChange={handleSort} aria-label="Сортировка">

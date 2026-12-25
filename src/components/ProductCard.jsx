@@ -1,6 +1,5 @@
-import { memo, useContext, useState } from 'react'
+import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CartContext } from '../context/CartContext.jsx'
 import Badge from './Badge.jsx'
 import Icon from './Icon.jsx'
 import QuantityControl from './QuantityControl.jsx'
@@ -8,13 +7,11 @@ import ProductImage from './ProductImage.jsx'
 import SizeSelector from './SizeSelector.jsx'
 import { formatPrice } from '../utils.js'
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product, onAddToCart, isFavorite, onToggleFavorite }) {
   const [quantity, setQuantity] = useState(1)
   const [size, setSize] = useState('')
   const [sizeError, setSizeError] = useState(false)
-  const cart = useContext(CartContext)
   const { id, name, category, price, isNew } = product
-  const isFavorite = cart?.favorites?.some((item) => item.id === id) ?? false
 
   const handleAdd = () => {
     if (!size) { setSizeError(true); return }
@@ -29,7 +26,7 @@ function ProductCard({ product, onAddToCart }) {
         {isNew && <Badge label="Новинка" colorScheme="pink" />}
         <button type="button" className={isFavorite ? 'favorite-button is-favorite' : 'favorite-button'}
           aria-label={isFavorite ? 'Убрать из избранного' : 'В избранное'} aria-pressed={isFavorite}
-          onClick={() => cart?.toggleFavorite(product)}>
+          onClick={() => onToggleFavorite(product)}>
           <Icon name="heart" />
         </button>
       </div>
