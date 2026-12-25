@@ -19,6 +19,7 @@ export default function Header() {
   const { totalCount, favorites } = useCart()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  const closeMenu = () => setIsMenuOpen(false)
 
   useEffect(() => { setIsMenuOpen(false) }, [pathname])
   useEffect(() => {
@@ -36,27 +37,27 @@ export default function Header() {
     </button>
   )
   const account = !isLoading && (isAuthenticated ? (
-    <Link to="/profile" className="header-account"><Icon name="user" /> Профиль</Link>
-  ) : <Link to="/login" className="header-account"><Icon name="user" /> Войти</Link>)
+    <Link to="/profile" className="header-account" onClick={closeMenu}><Icon name="user" /> Профиль</Link>
+  ) : <Link to="/login" className="header-account" onClick={closeMenu}><Icon name="user" /> Войти</Link>)
 
   return (
     <header className="header">
       <Container>
         <div className="header__inner">
-          <Brand className="logo" />
+          <Brand className="logo" onClick={closeMenu} />
           <div id="site-menu" className={isMenuOpen ? 'header__menu header__menu--open' : 'header__menu'}>
             <nav className="nav" aria-label="Основная навигация">
               {navItems.map(({ label, to }) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>
+                <NavLink key={to} to={to} end={to === '/'} onClick={closeMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>
               ))}
             </nav>
             <div className="header__mobile-actions">{themeButton}{account}</div>
           </div>
           <div className="header__right">
-            <Link to="/favorites" className="header-icon" aria-label="Избранное" title="Избранное">
+            <Link to="/favorites" className="header-icon" aria-label="Избранное" title="Избранное" onClick={closeMenu}>
               <Icon name="heart" />{favorites.length > 0 && <span className="header-count">{favorites.length}</span>}
             </Link>
-            <Link to="/cart" className="header-icon header-cart" aria-label={`Корзина, товаров: ${totalCount}`} title="Корзина">
+            <Link to="/cart" className="header-icon header-cart" aria-label={`Корзина, товаров: ${totalCount}`} title="Корзина" onClick={closeMenu}>
               <Icon name="bag" /><span className="header-action__label">Корзина</span>
               {totalCount > 0 && <span className="header-count">{totalCount}</span>}
             </Link>
