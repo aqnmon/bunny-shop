@@ -92,7 +92,13 @@
 
 .product__favorite:hover, .product__favorite.is-favorite { color: var(--color-accent); border-color: var(--color-accent); }
 .product__favorite.is-favorite svg { fill: currentColor; }
-.product-page .product-extra { margin-top: clamp(28px, 5vw, 56px); }
+.product-page .product-extra {
+  width: 100%;
+  max-width: none;
+  margin-top: clamp(28px, 5vw, 56px);
+}
+
+.product-page .product-extra .accordion__button { padding: 14px 4px; }
 
 @media (max-width: 760px) {
   .product-page .product { grid-template-columns: minmax(0, 1fr); gap: 16px; }
