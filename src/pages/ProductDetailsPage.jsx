@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks/useFetch.js'
 import { useCart } from '../hooks/useCart.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -9,6 +9,8 @@ import Button from '../components/Button.jsx'
 import Toast from '../components/Toast.jsx'
 import ProductImage from '../components/ProductImage.jsx'
 import SizeSelector from '../components/SizeSelector.jsx'
+import QuantityControl from '../components/QuantityControl.jsx'
+import Icon from '../components/Icon.jsx'
 import Tabs from '../components/Tabs.jsx'
 import Accordion from '../components/Accordion.jsx'
 import { faqItems } from '../data/faq.js'
@@ -53,11 +55,11 @@ const tabs = [
 
 export default function ProductDetailsPage() {
   const { id } = useParams()
-  const navigate = useNavigate()
-  const { addToCart } = useCart()
+  const { addToCart, favorites, toggleFavorite } = useCart()
   const { data, loading, error, refetch } = useFetch('/products.json')
   const [toastMessage, setToastMessage] = useState('')
   const [size, setSize] = useState('')
+  const [quantity, setQuantity] = useState(1)
   const [sizeError, setSizeError] = useState(false)
   const [activeTab, setActiveTab] = useState('details')
   const closeToast = useCallback(() => setToastMessage(''), [])
@@ -100,30 +102,46 @@ export default function ProductDetailsPage() {
 
   const handleAdd = () => {
     if (!size) { setSizeError(true); return }
-    addToCart(product, 1, size)
+    addToCart(product, quantity, size)
     setSizeError(false)
     setToastMessage(`«${product.name}» добавлен в корзину`)
   }
 
   return (
-    <section>
-      <Button variant="outline" onClick={() => navigate(-1)}>← Назад</Button>
+    <section className="product-page">
+      <nav className="product-breadcrumb" aria-label="Навигация по товару">
+        <Link to="/catalog"><Icon name="chevron-left" size={17} /> Каталог</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
 
       <div className="product">
         <div className="product__image">
-          <ProductImage product={product} />
+          <ProductImage product={product} priority />
           {product.isNew && <Badge label="Новинка" colorScheme="pink" />}
         </div>
 
         <div className="product__info">
-          <span className="card__category">{product.category}</span>
-          <h1 className="page-title">{product.name}</h1>
-          <RatingStars score={product.rating} reviewsCount={product.reviewsCount} />
+          <div className="product__heading">
+            <span className="card__category">{product.category}</span>
+            <h1 className="page-title">{product.name}</h1>
+            <RatingStars score={product.rating} reviewsCount={product.reviewsCount} />
+          </div>
           <p className="product__price">{formatPrice(product.price)}</p>
-          <p className="page-text">{product.description}</p>
-          <SizeSelector value={size} error={sizeError}
-            onChange={(value) => { setSize(value); setSizeError(false) }} />
-          <Button onClick={handleAdd}>В корзину</Button>
+          <p className="page-text product__description">{product.description}</p>
+          <div className="product__purchase">
+            <SizeSelector value={size} error={sizeError}
+              onChange={(value) => { setSize(value); setSizeError(false) }} />
+            <div className="product__actions">
+              <QuantityControl value={quantity} onChange={setQuantity} />
+              <Button onClick={handleAdd}>В корзину</Button>
+              <button type="button" className={favorites.some((item) => item.id === product.id) ? 'product__favorite is-favorite' : 'product__favorite'}
+                aria-label={favorites.some((item) => item.id === product.id) ? 'Убрать из избранного' : 'В избранное'}
+                aria-pressed={favorites.some((item) => item.id === product.id)} onClick={() => toggleFavorite(product)}>
+                <Icon name="heart" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -132,7 +150,8 @@ export default function ProductDetailsPage() {
         <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab}>
           {activeTab === 'details' && <>
             <p className="page-text">{product.description}</p>
-            <p className="page-text"><strong>Материал:</strong> {product.material}</p>
+            {product.material && product.material !== 'Состав уточняется' &&
+              <p className="page-text"><strong>Материал:</strong> {product.material}</p>}
           </>}
 
           {activeTab === 'sizes' && <>

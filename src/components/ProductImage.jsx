@@ -1,6 +1,6 @@
 
 
-export default function ProductImage({ product, className = 'product-image', decorative = false }) {
+export default function ProductImage({ product, className = 'product-image', decorative = false, priority = false }) {
   const { name, color, imageUrl } = product
 
   if (!imageUrl) {
@@ -15,5 +15,5 @@ export default function ProductImage({ product, className = 'product-image', dec
     )
   }
 
-  return <img className={className} src={imageUrl} alt={decorative ? '' : name} loading="lazy" />
+  return <img className={className} src={imageUrl} alt={decorative ? '' : name} loading={priority ? 'eager' : 'lazy'} />
 }

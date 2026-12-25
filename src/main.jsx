@@ -11,6 +11,7 @@ import './styles/storefront.css'
 import './styles/interface.css'
 import './styles/catalog.css'
 import './styles/profile.css'
+import './styles/product.css'
 
 
 createRoot(document.getElementById('root')).render(
