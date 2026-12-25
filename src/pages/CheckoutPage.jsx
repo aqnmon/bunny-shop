@@ -8,6 +8,7 @@ import FormField, { FieldGroup } from '../components/FormField.jsx'
 import Button from '../components/Button.jsx'
 import { formatPrice } from '../utils.js'
 import { getCartItemKey } from '../data/productSizes.js'
+import { saveOrder } from '../data/orders.js'
 
 const cities = ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Другой город']
 
@@ -62,6 +63,7 @@ export default function CheckoutPage() {
       phone: values.phone.trim(),
       comment: values.comment.trim(),
     }
+    saveOrder(user.email, order)
     clearCart()
     navigate('/order-success', { state: order })
   }

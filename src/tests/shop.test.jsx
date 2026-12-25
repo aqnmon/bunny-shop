@@ -119,6 +119,9 @@ describe('Магазин BUNNY', () => {
     await user.click(screen.getByRole('radio', { name: 'Самовывоз' }))
     await user.click(screen.getByRole('button', { name: 'Подтвердить заказ' }))
     expect(await screen.findByText('Спасибо за заказ, Покупатель!')).toBeInTheDocument()
+    const orders = JSON.parse(localStorage.getItem('bunny_orders_customer@example.com'))
+    expect(orders).toHaveLength(1)
+    expect(orders[0]).toMatchObject({ status: 'Оформлен', total: 10000 })
   })
 
   it('проверяет вход и сброс формы регистрации', async () => {
@@ -154,6 +157,9 @@ describe('Магазин BUNNY', () => {
     const account = { name: 'Покупатель', email: 'customer@example.com', password: 'example123' }
     localStorage.setItem('bunny_users', JSON.stringify([account]))
     localStorage.setItem('bunny_user', JSON.stringify({ name: account.name, email: account.email }))
+    localStorage.setItem('bunny_orders_customer@example.com', JSON.stringify([
+      { id: '123456', date: '2026-01-01T00:00:00.000Z', total: 10000, status: 'Оформлен' },
+    ]))
     const user = userEvent.setup()
     renderWithProviders(
       <><Header /><Routes>
@@ -163,6 +169,7 @@ describe('Магазин BUNNY', () => {
       { route: '/profile' },
     )
     const themeButton = (await screen.findAllByRole('button', { name: 'Включить тёмную тему' }))[0]
+    expect(await screen.findByText('Заказ №123456')).toBeInTheDocument()
     await user.click(themeButton)
     expect(document.documentElement.dataset.theme).toBe('dark')
     await user.click(screen.getAllByRole('button', { name: 'Включить светлую тему' })[0])
@@ -178,9 +185,12 @@ describe('Магазин BUNNY', () => {
     await user.click(screen.getByRole('button', { name: 'Изменить' }))
     await user.clear(screen.getByLabelText('Имя'))
     await user.type(screen.getByLabelText('Имя'), 'Новый покупатель')
+    await user.clear(screen.getByLabelText('Email'))
+    await user.type(screen.getByLabelText('Email'), 'new@example.com')
     await user.click(screen.getByRole('button', { name: 'Сохранить' }))
     expect(await screen.findByText('Данные сохранены')).toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('bunny_users'))[0].name).toBe('Новый покупатель')
+    expect(JSON.parse(localStorage.getItem('bunny_orders_new@example.com'))).toHaveLength(1)
     await user.click(screen.getByRole('button', { name: 'Выйти' }))
     expect(await screen.findByText('Страница входа')).toBeInTheDocument()
   })

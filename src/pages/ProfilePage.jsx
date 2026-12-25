@@ -6,10 +6,13 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import FormField from '../components/FormField.jsx'
 import { validateProfile } from '../validation.js'
+import { readOrders } from '../data/orders.js'
+import { formatPrice } from '../utils.js'
 
 export default function ProfilePage() {
   usePageTitle('Профиль')
   const { user, logout, updateProfile } = useAuth()
+  const orders = readOrders(user.email)
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [values, setValues] = useState({ name: user.name, email: user.email })
@@ -81,7 +84,19 @@ export default function ProfilePage() {
       </div>
       <section className="account-card account-orders" aria-labelledby="orders-title">
         <div className="account-orders__heading"><Icon name="bag" /><h2 id="orders-title">Заказы</h2></div>
-        <p>Здесь будут отображаться ваши заказы.</p>
+        {orders.length === 0 ? (
+          <p>У вас пока нет заказов.</p>
+        ) : (
+          <ul className="account-orders__list">
+            {orders.map((order) => (
+              <li key={order.id}>
+                <strong>Заказ №{order.id}</strong>
+                <span>{new Date(order.date).toLocaleDateString('ru-RU')} · {order.status}</span>
+                <span>{formatPrice(order.total)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </section>
   )

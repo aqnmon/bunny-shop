@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect, useCallback, useMemo } from 'react'
+import { moveOrders } from '../data/orders.js'
 
 export const AuthContext = createContext(null)
 
@@ -51,6 +52,7 @@ export function AuthProvider({ children }) {
       return { ok: false, error: 'Этот email уже используется' }
     }
     const changes = { name: name.trim(), email: normalizedEmail }
+    moveOrders(user.email, normalizedEmail)
     users[index] = { ...users[index], ...changes }
     localStorage.setItem(USERS_KEY, JSON.stringify(users))
     login({ ...user, ...changes })
