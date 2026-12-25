@@ -1,0 +1,166 @@
+import { useState, useCallback } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useFetch } from '../hooks/useFetch.js'
+import { useCart } from '../hooks/useCart.js'
+import { usePageTitle } from '../hooks/usePageTitle.js'
+import Badge from '../components/Badge.jsx'
+import RatingStars from '../components/RatingStars.jsx'
+import Button from '../components/Button.jsx'
+import Toast from '../components/Toast.jsx'
+import ProductImage from '../components/ProductImage.jsx'
+import SizeSelector from '../components/SizeSelector.jsx'
+import Tabs from '../components/Tabs.jsx'
+import Accordion from '../components/Accordion.jsx'
+import { faqItems } from '../data/faq.js'
+import { formatPrice } from '../utils.js'
+
+
+function ProductReviews({ productId }) {
+  const { data, loading, error, refetch } = useFetch('/reviews.json')
+  if (loading) return <p className="page-text">Загрузка отзывов...</p>
+  if (error) return <div><p className="form-error">{error}</p><Button onClick={refetch}>Повторить</Button></div>
+  const reviews = (data ?? []).filter((review) => review.productId === productId)
+  if (!reviews.length) return <p className="page-text">Отзывов пока нет.</p>
+  return (
+    <ul className="reviews">
+      {reviews.map((review) => (
+        <li key={review.id} className="review">
+          <div className="review__head">
+            <strong>{review.author}</strong>
+            <RatingStars score={review.rating} />
+            <span className="card__category">{review.date}</span>
+          </div>
+          <p>{review.text}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const sizeTable = [
+  { size: 'XS', chest: '82-86', waist: '66-70' },
+  { size: 'S',  chest: '87-91', waist: '71-75' },
+  { size: 'M',  chest: '92-96', waist: '76-80' },
+  { size: 'L',  chest: '97-101', waist: '81-85' },
+  { size: 'XL', chest: '102-106', waist: '86-90' },
+]
+
+const tabs = [
+  { id: 'details', label: 'Описание' },
+  { id: 'sizes', label: 'Размеры' },
+  { id: 'reviews', label: 'Отзывы' },
+]
+
+export default function ProductDetailsPage() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { addToCart } = useCart()
+  const { data, loading, error, refetch } = useFetch('/products.json')
+  const [toastMessage, setToastMessage] = useState('')
+  const [size, setSize] = useState('')
+  const [sizeError, setSizeError] = useState(false)
+  const [activeTab, setActiveTab] = useState('details')
+  const closeToast = useCallback(() => setToastMessage(''), [])
+
+  const product = data?.find((item) => item.id === Number(id))
+
+  usePageTitle(product ? product.name : 'Товар')
+
+  if (loading) {
+    return (
+      <div className="product">
+        <div className="product__image skeleton__block" />
+        <div className="product__info">
+          <div className="skeleton__line skeleton__block" style={{ width: '30%' }} />
+          <div className="skeleton__line skeleton__block" style={{ width: '70%', height: 32 }} />
+          <div className="skeleton__line skeleton__block" style={{ width: '50%' }} />
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="empty">
+        <p>{error}</p>
+        <Button onClick={refetch}>Повторить запрос</Button>
+      </div>
+    )
+  }
+
+  if (!product) {
+    return (
+      <div className="empty">
+        <h1 className="page-title">Товар не найден</h1>
+        <p>Возможно, он уже снят с продажи.</p>
+        <Link to="/catalog" className="btn btn--primary">Вернуться в каталог</Link>
+      </div>
+    )
+  }
+
+  const handleAdd = () => {
+    if (!size) { setSizeError(true); return }
+    addToCart(product, 1, size)
+    setSizeError(false)
+    setToastMessage(`«${product.name}» добавлен в корзину`)
+  }
+
+  return (
+    <section>
+      <Button variant="outline" onClick={() => navigate(-1)}>← Назад</Button>
+
+      <div className="product">
+        <div className="product__image">
+          <ProductImage product={product} />
+          {product.isNew && <Badge label="Новинка" colorScheme="pink" />}
+        </div>
+
+        <div className="product__info">
+          <span className="card__category">{product.category}</span>
+          <h1 className="page-title">{product.name}</h1>
+          <RatingStars score={product.rating} reviewsCount={product.reviewsCount} />
+          <p className="product__price">{formatPrice(product.price)}</p>
+          <p className="page-text">{product.description}</p>
+          <SizeSelector value={size} error={sizeError}
+            onChange={(value) => { setSize(value); setSizeError(false) }} />
+          <Button onClick={handleAdd}>В корзину</Button>
+        </div>
+      </div>
+
+
+      <div className="product-extra">
+        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab}>
+          {activeTab === 'details' && <>
+            <p className="page-text">{product.description}</p>
+            <p className="page-text"><strong>Материал:</strong> {product.material}</p>
+          </>}
+
+          {activeTab === 'sizes' && <>
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr><th>Размер</th><th>Грудь, см</th><th>Талия, см</th></tr>
+                  </thead>
+                  <tbody>
+                    {sizeTable.map((row) => (
+                      <tr key={row.size}><td>{row.size}</td><td>{row.chest}</td><td>{row.waist}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+          </>}
+
+          {activeTab === 'reviews' && <ProductReviews productId={product.id} />}
+        </Tabs>
+      </div>
+
+      <div className="product-extra">
+        <h2 className="section-title">Доставка и возврат</h2>
+        <Accordion items={faqItems} />
+      </div>
+
+      <Toast message={toastMessage} onClose={closeToast} />
+    </section>
+  )
+}
+
