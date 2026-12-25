@@ -21,7 +21,7 @@ export default function Accordion({ items, multiple = false }) {
                 {question}<span aria-hidden="true">{isOpen ? '−' : '+'}</span>
               </button>
             </h3>
-            {isOpen && <div id={`accordion-${id}`} className="accordion__content">{answer}</div>}
+            <div id={`accordion-${id}`} className="accordion__content" hidden={!isOpen}>{answer}</div>
           </div>
         )
       })}

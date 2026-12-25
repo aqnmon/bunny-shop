@@ -6,6 +6,7 @@ export default function CategoryFilter({ categories, activeCategory, onChange })
         <button
           key={category}
           type="button"
+          aria-pressed={category === activeCategory}
           className={category === activeCategory ? 'chip chip--active' : 'chip'}
           onClick={() => onChange(category)}
         >
