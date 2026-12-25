@@ -149,6 +149,28 @@
 .size-selector .form-error { margin: 4px 0 0; font-size: .85rem; }
 .size-selector--compact label { font-size: .85rem; }
 .size-selector--compact select { min-height: 36px; padding: 5px 24px 5px 9px; }
+.size-selector__control {
+  display: inline-flex;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.size-selector__control select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.size-selector__control > svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+.size-selector--compact .size-selector__control > svg { right: 10px; }
+.size-selector--compact .size-selector__control select { padding-right: 34px; }
 .card__actions { min-width: 0; }
 @media (max-width: 480px) {
   .card__actions .quantity-control { width: 100%; justify-content: space-between; }
