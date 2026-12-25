@@ -16,6 +16,7 @@
   --space-3: 24px;
   --space-4: 48px;
 }
+
 :root[data-theme='dark'] {
   --color-bg: #211a1e;
   --color-surface: #2d242a;
@@ -26,4 +27,3 @@
   --color-accent-text: #2b1821;
   --color-error: #ff9090;
 }
-

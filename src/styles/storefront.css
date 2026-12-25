@@ -1,65 +1,280 @@
-.layout__main { padding: 24px 0 64px; }
-.container { padding-inline: clamp(16px, 3.4vw, 52px); }
-.header { position: relative; background: var(--color-bg); }
-.header__inner { height: 76px; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; }
-.logo { font: 900 2.5rem/1 Arial, sans-serif; letter-spacing: -.085em; color: var(--color-accent); }
-.header__right { gap: 10px; }
-.header__menu { min-width: 0; }
-.burger { border-radius: 4px; }
-.nav-link.active { border-bottom-color: var(--color-accent); }
-.fashion-section { margin-top: clamp(36px, 5vw, 72px); }
-.fashion-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--color-border); padding-bottom: 14px; margin-bottom: 20px; }
-.fashion-heading h2 { font: 400 clamp(2rem, 3.6vw, 3.6rem)/1.08 Georgia, serif; letter-spacing: -.045em; }
-.fashion-heading a { color: var(--color-accent); font-weight: 600; }
-.fashion-categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
-.fashion-category { min-width: 0; }
-.fashion-category img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top; background: var(--color-border); }
-.fashion-category > span { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--color-border); }
-.fashion-category:hover > span { color: var(--color-accent); }
-.grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 26px 20px; }
-.card { background: transparent; border: 0; border-radius: 0; min-width: 0; }
-.card__media { border: 0; }
-.card__media .product-image { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top; }
-.card__body { padding: 12px 0 0; gap: 3px; }
-.card__category { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-.card__title { font: 600 1.05rem/1.35 Arial,sans-serif; }
-.card__body .btn { border: 1px solid var(--color-border); background: transparent; color: var(--color-text); border-radius: 0; padding: 9px 14px; align-self: flex-start; margin-top: 8px; }
-.card__body .btn:hover { border-color: var(--color-accent); }
-.badge--pink { background: #efd4e1; color: #422338; }
-.badge { border-radius: 0; }
-.page-title { font: 400 clamp(2rem,4vw,3.4rem)/1.1 Georgia,serif; letter-spacing: -.04em; }
-.chips { gap: 0 18px; border-bottom: 1px solid var(--color-border); }
-.chip { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 10px 0; }
-.chip--active { border-bottom-color: var(--color-accent); color: var(--color-accent); background: transparent; }
-.chip:hover { border-bottom-color: var(--color-muted); }
-.input, .btn { border-radius: 3px; }
-.product__image { border-radius: 0; }
-.product__image .product-image { object-fit: contain; }
+.layout__main {
+  padding: 24px 0 64px;
+}
+
+.container {
+  padding-inline: clamp(16px, 3.4vw, 52px);
+}
+
+.header {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.header__inner {
+  height: 76px;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  font: 900 2.5rem/1 Arial, sans-serif;
+  letter-spacing: -.085em;
+  color: var(--color-accent);
+}
+
+.header__right {
+  gap: 10px;
+}
+
+.header__menu {
+  min-width: 0;
+}
+
+.burger {
+  border-radius: 4px;
+}
+
+.nav-link.active {
+  border-bottom-color: var(--color-accent);
+}
+
+.fashion-section {
+  margin-top: clamp(36px, 5vw, 72px);
+}
+
+.fashion-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.fashion-heading h2 {
+  font: 400 clamp(2rem, 3.6vw, 3.6rem)/1.08 Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.fashion-heading a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.fashion-categories {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 20px;
+}
+
+.fashion-category {
+  min-width: 0;
+}
+
+.fashion-category img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--color-border);
+}
+
+.fashion-category > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fashion-category:hover > span {
+  color: var(--color-accent);
+}
+
+.grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 26px 20px;
+}
+
+.card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+}
+
+.card__media {
+  border: 0;
+}
+
+.card__media .product-image {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.card__body {
+  padding: 12px 0 0;
+  gap: 3px;
+}
+
+.card__category {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.card__title {
+  font: 600 1.05rem/1.35 Arial,sans-serif;
+}
+
+.card__body .btn {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  border-radius: 0;
+  padding: 9px 14px;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.card__body .btn:hover {
+  border-color: var(--color-accent);
+}
+
+.badge--pink {
+  background: #efd4e1;
+  color: #422338;
+}
+
+.badge {
+  border-radius: 0;
+}
+
+.page-title {
+  font: 400 clamp(2rem,4vw,3.4rem)/1.1 Georgia,serif;
+  letter-spacing: -.04em;
+}
+
+.chips {
+  gap: 0 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chip {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0;
+}
+
+.chip--active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.chip:hover {
+  border-bottom-color: var(--color-muted);
+}
+
+.input, .btn {
+  border-radius: 3px;
+}
+
+.product__image {
+  border-radius: 0;
+}
+
+.product__image .product-image {
+  object-fit: contain;
+}
+
 @media (max-width: 1100px) {
- .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
 }
+
 @media (max-width: 700px) {
- .layout__main { padding: 12px 0 40px; }
- .container { padding-inline: 16px; }
- .header__inner { gap: 10px; }
- .fashion-categories, .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 12px; }
- .fashion-heading { gap: 8px; }
- .fashion-heading a { font-size: .85rem; text-align: right; }
- .card__body { padding-top: 8px; }
- .card__title { font-size: .95rem; overflow-wrap: anywhere; }
- .card__body .btn { padding: 9px 10px; font-size: .85rem; width: 100%; }
- .toolbar { gap: 8px; }
- .toolbar .input, .toolbar .input[type='search'] { min-width: 0; flex: 1 1 100%; width: 100%; }
- .chips { gap: 0 14px; }
- .cart-row { grid-template-columns: 56px minmax(0,1fr); gap: 10px; }
- .cart-row__image { width: 56px; height: 72px; }
- .cart-row__sum { text-align: left; min-width: 0; }
+  .layout__main {
+    padding: 12px 0 40px;
+  }
+  .container {
+    padding-inline: 16px;
+  }
+  .header__inner {
+    gap: 10px;
+  }
+  .fashion-categories, .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px 12px;
+  }
+  .fashion-heading {
+    gap: 8px;
+  }
+  .fashion-heading a {
+    font-size: .85rem;
+    text-align: right;
+  }
+  .card__body {
+    padding-top: 8px;
+  }
+  .card__title {
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+  }
+  .card__body .btn {
+    padding: 9px 10px;
+    font-size: .85rem;
+    width: 100%;
+  }
+  .toolbar {
+    gap: 8px;
+  }
+  .toolbar .input, .toolbar .input[type='search'] {
+    min-width: 0;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .chips {
+    gap: 0 14px;
+  }
+  .cart-row {
+    grid-template-columns: 56px minmax(0,1fr);
+    gap: 10px;
+  }
+  .cart-row__image {
+    width: 56px;
+    height: 72px;
+  }
+  .cart-row__sum {
+    text-align: left;
+    min-width: 0;
+  }
 }
+
 @media (max-width: 360px) {
- .container { padding-inline: 12px; }
- .fashion-heading h2 { font-size: 1.8rem; }
+  .container {
+    padding-inline: 12px;
+  }
+  .fashion-heading h2 {
+    font-size: 1.8rem;
+  }
 }
+
 @media (max-width: 360px) {
- .fashion-heading { flex-wrap: wrap; }
+  .fashion-heading {
+    flex-wrap: wrap;
+  }
 }
