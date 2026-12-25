@@ -128,7 +128,32 @@ export default function ProductDetailsPage() {
             <RatingStars score={product.rating} reviewsCount={product.reviewsCount} />
           </div>
           <p className="product__price">{formatPrice(product.price)}</p>
-          <p className="page-text product__description">{product.description}</p>
+          <div className="product__tabs">
+            <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab}>
+              {activeTab === 'details' && <>
+                <p className="page-text">{product.description}</p>
+                {product.material && product.material !== 'Состав уточняется' &&
+                  <p className="page-text"><strong>Материал:</strong> {product.material}</p>}
+              </>}
+
+              {activeTab === 'sizes' && <>
+                  <div className="table-wrap">
+                    <table className="table">
+                      <thead>
+                        <tr><th>Размер</th><th>Грудь, см</th><th>Талия, см</th></tr>
+                      </thead>
+                      <tbody>
+                        {sizeTable.map((row) => (
+                          <tr key={row.size}><td>{row.size}</td><td>{row.chest}</td><td>{row.waist}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+              </>}
+
+              {activeTab === 'reviews' && <ProductReviews productId={product.id} />}
+            </Tabs>
+          </div>
           <div className="product__purchase">
             <SizeSelector value={size} error={sizeError}
               onChange={(value) => { setSize(value); setSizeError(false) }} />
@@ -143,34 +168,6 @@ export default function ProductDetailsPage() {
             </div>
           </div>
         </div>
-      </div>
-
-
-      <div className="product-extra">
-        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab}>
-          {activeTab === 'details' && <>
-            <p className="page-text">{product.description}</p>
-            {product.material && product.material !== 'Состав уточняется' &&
-              <p className="page-text"><strong>Материал:</strong> {product.material}</p>}
-          </>}
-
-          {activeTab === 'sizes' && <>
-              <div className="table-wrap">
-                <table className="table">
-                  <thead>
-                    <tr><th>Размер</th><th>Грудь, см</th><th>Талия, см</th></tr>
-                  </thead>
-                  <tbody>
-                    {sizeTable.map((row) => (
-                      <tr key={row.size}><td>{row.size}</td><td>{row.chest}</td><td>{row.waist}</td></tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-          </>}
-
-          {activeTab === 'reviews' && <ProductReviews productId={product.id} />}
-        </Tabs>
       </div>
 
       <div className="product-extra">

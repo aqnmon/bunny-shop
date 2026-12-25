@@ -57,7 +57,11 @@
 .product__heading { display: grid; gap: 8px; }
 .product__heading .page-title { margin: 0; overflow-wrap: anywhere; }
 .product-page .product__price { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; }
-.product__description { line-height: 1.55; }
+.product__tabs { width: 100%; min-width: 0; }
+.product__tabs .tabs__list { margin-bottom: 12px; }
+.product__tabs .tabs__panel { min-height: 44px; }
+.product__tabs .table { min-width: 280px; }
+.product__tabs .table th, .product__tabs .table td { padding-right: 12px; }
 
 .product__purchase {
   width: 100%;
