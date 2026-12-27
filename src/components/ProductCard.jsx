@@ -4,19 +4,14 @@ import Badge from './Badge.jsx'
 import Icon from './Icon.jsx'
 import QuantityControl from './QuantityControl.jsx'
 import ProductImage from './ProductImage.jsx'
-import SizeSelector from './SizeSelector.jsx'
 import { formatPrice } from '../utils.js'
 
 function ProductCard({ product, onAddToCart, isFavorite, onToggleFavorite }) {
   const [quantity, setQuantity] = useState(1)
-  const [size, setSize] = useState('')
-  const [sizeError, setSizeError] = useState(false)
   const { id, name, category, price, isNew } = product
 
   const handleAdd = () => {
-    if (!size) { setSizeError(true); return }
-    onAddToCart(product, quantity, size)
-    setSizeError(false)
+    onAddToCart(product, quantity)
   }
 
   return (
@@ -34,8 +29,6 @@ function ProductCard({ product, onAddToCart, isFavorite, onToggleFavorite }) {
         <span className="card__category">{category}</span>
         <h3 className="card__title"><Link to={`/product/${id}`}>{name}</Link></h3>
         <p className="card__price">{formatPrice(price)}</p>
-        <SizeSelector compact name={name} value={size} error={sizeError}
-          onChange={(value) => { setSize(value); setSizeError(false) }} />
         <div className="card__actions">
           <QuantityControl value={quantity} onChange={setQuantity} label={`Количество: ${name}`} />
           <button type="button" className="btn btn--primary" onClick={handleAdd}>В корзину</button>

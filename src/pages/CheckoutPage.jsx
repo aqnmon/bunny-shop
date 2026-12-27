@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -23,6 +23,8 @@ export default function CheckoutPage() {
     fullName: user.name, phone: '', city: '', customCity: '', address: '', delivery: 'courier', comment: '',
   })
   const [errors, setErrors] = useState({})
+
+  if (cartItems.some((item) => !item.size)) return <Navigate to="/cart" replace />
 
   if (cartItems.length === 0) {
     return (

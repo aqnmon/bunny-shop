@@ -15,6 +15,7 @@ export default function CartPage() {
   const { cartItems, removeFromCart, updateQuantity, updateSize, clearCart, totalCount, totalPrice } = useCart()
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
   const closeConfirm = useCallback(() => setIsConfirmOpen(false), [])
+  const needsSize = cartItems.some((item) => !item.size)
 
   const handleClear = () => {
     clearCart()
@@ -43,9 +44,8 @@ export default function CartPage() {
             <div className="cart-row__info">
               <h3 className="card__title">{item.name}</h3>
               <span className="card__category">{item.category}</span>
-              {item.size ? <span>Размер: <strong>{item.size}</strong></span> : (
-                <SizeSelector compact name={item.name} value="" onChange={(size) => updateSize(getCartItemKey(item), size)} />
-              )}
+              <SizeSelector compact name={item.name} value={item.size || ''}
+                onChange={(size) => updateSize(getCartItemKey(item), size)} />
               <span>{formatPrice(item.price)}</span>
             </div>
             <QuantityControl value={item.quantity} onChange={(quantity) => updateQuantity(getCartItemKey(item), quantity)} />
@@ -60,7 +60,11 @@ export default function CartPage() {
         <p className="cart-total__sum">Итого: {formatPrice(totalPrice)}</p>
         <div className="cart-total__actions">
           <Button variant="outline" onClick={() => setIsConfirmOpen(true)}>Очистить корзину</Button>
-          <Link to="/checkout" className="btn btn--primary">Оформить заказ</Link>
+          {needsSize ? (
+            <p role="status">Выберите размер для всех товаров перед оформлением.</p>
+          ) : (
+            <Link to="/checkout" className="btn btn--primary">Оформить заказ</Link>
+          )}
         </div>
       </div>
 
