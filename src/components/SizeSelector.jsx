@@ -7,7 +7,7 @@ export default function SizeSelector({ value, onChange, error, compact = false, 
       <label>
         <span>{compact ? 'Размер' : 'Выберите размер'}</span>
         <span className="size-selector__control">
-          <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={name ? `Размер: ${name}` : 'Размер'} aria-invalid={Boolean(error)}>
+          <select name="size" value={value} onChange={(event) => onChange(event.target.value)} aria-label={name ? `Размер: ${name}` : 'Размер'} aria-invalid={Boolean(error)}>
             <option value="">Выберите</option>
             {productSizes.map((size) => <option key={size} value={size}>{size}</option>)}
           </select>

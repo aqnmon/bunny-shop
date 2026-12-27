@@ -128,13 +128,14 @@ export default function CatalogPage() {
         <CategoryFilter categories={availableCategories} activeCategory={selectedCategory} onChange={handleCategory} />
         <input
           type="search"
+          name="q"
           className="input"
           placeholder="Поиск по названию"
           value={searchInput}
           onChange={handleSearch}
           aria-label="Поиск по названию"
         />
-        <div className="catalog-sort"><Icon name="sort" size={19} /><select className="input" value={sortBy} onChange={handleSort} aria-label="Сортировка">
+        <div className="catalog-sort"><Icon name="sort" size={19} /><select name="sort" className="input" value={sortBy} onChange={handleSort} aria-label="Сортировка">
           {sortOptions.map((option) => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
@@ -150,5 +151,3 @@ export default function CatalogPage() {
     </section>
   )
 }
-
-

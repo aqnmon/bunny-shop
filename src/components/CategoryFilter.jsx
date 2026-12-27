@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 export default function CategoryFilter({ categories, activeCategory, onChange }) {
   return (
     <div className="category-select">
-      <select aria-label="Категория" value={activeCategory} onChange={(event) => onChange(event.target.value)}>
+      <select name="category" aria-label="Категория" value={activeCategory} onChange={(event) => onChange(event.target.value)}>
         {categories.map((category) => (
           <option key={category} value={category}>{category === 'Все' ? 'Все категории' : category}</option>
         ))}

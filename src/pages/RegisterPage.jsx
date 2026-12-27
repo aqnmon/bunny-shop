@@ -143,7 +143,7 @@ export default function RegisterPage() {
         <FieldGroup legend="Что вам интересно" name="interests" error={errors.interests}>
           {interestOptions.map((item) => (
             <label key={item} className="option">
-              <input type="checkbox" value={item} checked={values.interests.includes(item)} onChange={handleInterestChange} />
+              <input type="checkbox" name="interests" value={item} checked={values.interests.includes(item)} onChange={handleInterestChange} />
               {item}
             </label>
           ))}
