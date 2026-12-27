@@ -1,17 +1,14 @@
+import Icon from './Icon.jsx'
+
 export default function CategoryFilter({ categories, activeCategory, onChange }) {
   return (
-    <div className="chips" role="group" aria-label="Категории">
-      {categories.map((category) => (
-        <button
-          key={category}
-          type="button"
-          aria-pressed={category === activeCategory}
-          className={category === activeCategory ? 'chip chip--active' : 'chip'}
-          onClick={() => onChange(category)}
-        >
-          {category}
-        </button>
-      ))}
+    <div className="category-select">
+      <select aria-label="Категория" value={activeCategory} onChange={(event) => onChange(event.target.value)}>
+        {categories.map((category) => (
+          <option key={category} value={category}>{category === 'Все' ? 'Все категории' : category}</option>
+        ))}
+      </select>
+      <Icon name="chevron-down" size={16} />
     </div>
   )
 }

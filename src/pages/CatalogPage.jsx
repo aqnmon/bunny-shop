@@ -124,6 +124,7 @@ export default function CatalogPage() {
       <h1 className="page-title">Каталог</h1>
 
       <div className="toolbar">
+        <CategoryFilter categories={availableCategories} activeCategory={selectedCategory} onChange={handleCategory} />
         <input
           type="search"
           className="input"
@@ -138,8 +139,6 @@ export default function CatalogPage() {
           ))}
         </select><Icon name="chevron-down" size={16} /></div>
       </div>
-
-      <CategoryFilter categories={availableCategories} activeCategory={selectedCategory} onChange={handleCategory} />
 
       {!loading && !error && <ProductStats products={visibleProducts} />}
 
