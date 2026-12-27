@@ -18,7 +18,7 @@ export default function FavoritesPage() {
   return (
     <section>
       <h1 className="page-title">Избранное</h1>
-      {favorites.length ? <ProductGrid products={favorites} onAddToCart={handleAdd} /> : (
+      {favorites.length ? <ProductGrid products={favorites} onAddToCart={handleAdd} onMessage={setMessage} /> : (
         <div className="empty">
           <p>Вы пока ничего не сохранили.</p>
           <Link className="btn btn--primary" to="/catalog">Перейти в каталог</Link>

@@ -116,7 +116,7 @@ export default function CatalogPage() {
     )
   } else {
 
-    content = <ProductGrid loading={loading} products={pageProducts} onAddToCart={handleAddToCart} />
+    content = <ProductGrid loading={loading} products={pageProducts} onAddToCart={handleAddToCart} onMessage={setToastMessage} />
   }
 
   return (

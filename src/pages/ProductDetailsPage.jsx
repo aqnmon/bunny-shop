@@ -107,6 +107,12 @@ export default function ProductDetailsPage() {
     setToastMessage(`«${product.name}» добавлен в корзину`)
   }
 
+  const handleFavorite = () => {
+    const isFavorite = favorites.some((item) => item.id === product.id)
+    toggleFavorite(product)
+    setToastMessage(isFavorite ? 'Удалено из избранного' : 'Добавлено в избранное')
+  }
+
   return (
     <section className="product-page">
       <nav className="product-breadcrumb" aria-label="Навигация по товару">
@@ -162,7 +168,7 @@ export default function ProductDetailsPage() {
               <Button onClick={handleAdd}>В корзину</Button>
               <button type="button" className={favorites.some((item) => item.id === product.id) ? 'product__favorite is-favorite' : 'product__favorite'}
                 aria-label={favorites.some((item) => item.id === product.id) ? 'Убрать из избранного' : 'В избранное'}
-                aria-pressed={favorites.some((item) => item.id === product.id)} onClick={() => toggleFavorite(product)}>
+                aria-pressed={favorites.some((item) => item.id === product.id)} onClick={handleFavorite}>
                 <Icon name="heart" />
               </button>
             </div>

@@ -55,7 +55,7 @@ export default function HomePage() {
       <section className="fashion-section" aria-labelledby="new-title">
         <div className="fashion-heading"><h2 id="new-title">Выбор BUNNY</h2><Link to="/catalog">Все товары ↗</Link></div>
         {loading ? <p>Загрузка…</p> : error ? <p>{error} <button type="button" onClick={refetch}>Повторить</button></p> : (
-          <ProductGrid products={[data?.[0], data?.[3], data?.[6], data?.[10]].filter(Boolean)} onAddToCart={handleAdd} />
+          <ProductGrid products={[data?.[0], data?.[3], data?.[6], data?.[10]].filter(Boolean)} onAddToCart={handleAdd} onMessage={setMessage} />
         )}
       </section>
       <Toast message={message} onClose={closeMessage} />
