@@ -653,3 +653,31 @@
     left: 12px;
   }
 }
+
+section:has(> .cart-list) {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+@media (min-width: 761px) {
+  .cart-row {
+    align-items: end;
+  }
+  .cart-row__image {
+    align-self: center;
+  }
+  .cart-row__info .size-selector {
+    order: 1;
+    margin: 8px 0 0;
+  }
+  .cart-row__info .size-selector select,
+  .cart-row > .quantity-control,
+  .cart-row__sum,
+  .cart-row__remove {
+    height: 40px;
+  }
+  .cart-row__sum {
+    line-height: 40px;
+  }
+}
