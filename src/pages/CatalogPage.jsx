@@ -32,6 +32,7 @@ export default function CatalogPage() {
   const currentPage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1
   const searchInput = searchParams.get('q') || ''
   const debouncedSearch = useDebounce(searchInput, 500)
+  const searchQuery = searchInput ? debouncedSearch : ''
   const [toastMessage, setToastMessage] = useState('')
 
   const updateParams = (changes) => {
@@ -65,7 +66,7 @@ export default function CatalogPage() {
 
     const filtered = products.filter((product) => {
       const matchesCategory = selectedCategory === 'Все' || product.category === selectedCategory
-      const matchesSearch = product.name.toLowerCase().includes(debouncedSearch.trim().toLowerCase())
+      const matchesSearch = product.name.toLowerCase().includes(searchQuery.trim().toLowerCase())
       return matchesCategory && matchesSearch
     })
     return filtered.sort((a, b) => {
@@ -74,7 +75,7 @@ export default function CatalogPage() {
       if (sortBy === 'rating') return b.rating - a.rating
       return a.id - b.id
     })
-  }, [products, selectedCategory, debouncedSearch, sortBy])
+  }, [products, selectedCategory, searchQuery, sortBy])
 
   const totalPages = Math.ceil(visibleProducts.length / PAGE_SIZE)
   const safePage = Math.min(currentPage, Math.max(totalPages, 1))
