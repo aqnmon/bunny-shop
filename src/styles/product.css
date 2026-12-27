@@ -85,11 +85,14 @@
 }
 
 .product__tabs .table {
-  min-width: 280px;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
 }
 
 .product__tabs .table th, .product__tabs .table td {
-  padding-right: 12px;
+  padding: 10px 6px;
+  text-align: center;
 }
 
 .product__purchase {
