@@ -56,7 +56,7 @@ export default function CheckoutPage() {
     if (Object.keys(newErrors).length > 0) return
 
     const order = {
-      orderId: Date.now().toString(),
+      orderId: Date.now().toString().slice(-6),
       total: totalPrice,
       fullName: values.fullName.trim(),
       delivery: values.delivery,

@@ -262,29 +262,45 @@
 
 @media (max-width: 760px) {
   .cart-row {
-    grid-template-columns: 60px minmax(0,1fr);
-    grid-template-areas: 'image info' 'image quantity' 'image sum' 'image remove';
-    gap: 8px 12px;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 10px;
   }
   .cart-row__image {
-    grid-area: image;
-    width: 60px;
-    height: 80px;
+    width: 88px;
+    height: 118px;
+    align-self: flex-start;
   }
   .cart-row__info {
-    grid-area: info;
+    flex: 1 1 calc(100% - 98px);
+    min-width: 0;
+  }
+  .cart-row__info .size-selector {
+    margin: 4px 0;
+  }
+  .cart-row__info .size-selector label {
+    display: flex;
+    gap: 8px;
+  }
+  .cart-row__info .size-selector__control,
+  .cart-row__info .size-selector select {
+    width: auto;
   }
   .cart-row .quantity-control {
-    grid-area: quantity;
-  }
-  .cart-row__sum {
-    grid-area: sum;
-    text-align: left;
+    order: 1;
   }
   .cart-row__remove {
-    grid-area: remove;
-    justify-self: start;
+    order: 2;
+    padding-inline: 8px;
+    border-color: transparent;
+    color: var(--color-muted);
+    text-decoration: underline;
+  }
+  .cart-row__sum {
+    order: 3;
+    min-width: 0;
+    margin-left: auto;
   }
 }
 

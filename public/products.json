@@ -61,7 +61,7 @@
   },
   {
     "id": 6,
-    "name": "Футболка Grey Relaxed",
+    "name": "Футболка Grey",
     "category": "Футболки",
     "price": 10900,
     "rating": null,
@@ -181,7 +181,7 @@
   },
   {
     "id": 16,
-    "name": "Рубашка White Classic",
+    "name": "Рубашка White",
     "category": "Рубашки",
     "price": 17900,
     "rating": null,
