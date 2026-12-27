@@ -1,4 +1,3 @@
-
 export default function CategoryFilter({ categories, activeCategory, onChange }) {
   return (
     <div className="chips" role="group" aria-label="Категории">

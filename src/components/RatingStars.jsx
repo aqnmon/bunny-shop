@@ -1,4 +1,3 @@
-
 export default function RatingStars({ score, reviewsCount }) {
   if (score == null || reviewsCount === 0) return <span className="rating__count">Нет отзывов</span>
   const filled = Math.round(score)

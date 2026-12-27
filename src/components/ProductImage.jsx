@@ -1,5 +1,3 @@
-
-
 export default function ProductImage({ product, className = 'product-image', decorative = false, priority = false }) {
   const { name, color, imageUrl } = product
 

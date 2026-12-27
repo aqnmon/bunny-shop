@@ -1,4 +1,3 @@
-
 export default function FormField({ label, name, error, children }) {
   return (
     <div className="field">
@@ -8,8 +7,6 @@ export default function FormField({ label, name, error, children }) {
     </div>
   )
 }
-
-
 export function FieldGroup({ legend, name, error, children }) {
   return (
     <fieldset className="field field--group">
