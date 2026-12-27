@@ -191,6 +191,21 @@
   color: var(--color-text);
 }
 
+@media (min-width: 701px) and (max-width: 1100px) {
+  .catalog-page .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .catalog-page .grid > * {
+    grid-column: span 2;
+  }
+
+  .catalog-page .grid > :nth-child(3n + 1):nth-last-child(2),
+  .catalog-page .grid > :last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+}
+
 .category-select select {
   appearance: none;
   width: 100%;

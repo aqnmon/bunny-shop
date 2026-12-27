@@ -13,7 +13,7 @@ import { useFetch } from '../hooks/useFetch.js'
 import { useDebounce } from '../hooks/useDebounce.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
-const PAGE_SIZE = 8
+const PAGE_SIZE = 12
 
 export default function CatalogPage() {
   const { addToCart } = useCart()
@@ -120,7 +120,7 @@ export default function CatalogPage() {
   }
 
   return (
-    <section>
+    <section className="catalog-page">
       <h1 className="page-title">Каталог</h1>
 
       <div className="toolbar">
